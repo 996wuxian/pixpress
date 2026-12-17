@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 与 X:\x 一致的暖手写展示字体 zt.ttf */
+@font-face {
+  font-family: "zt";
+  src: url("./assets/fonts/zt.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+}
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+/* 暖色荧光笔文字选区 */
+::selection {
+  background: #ffe28a;
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f5efe4;
+}
+
+html.dark {
+  background-color: #0b0c10;
+}
+
+body {
+  margin: 0;
+  background-color: transparent;
+  color: var(--studio-ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 暖纸手绘工作台设计变量（完整对齐 X:\x .home-editorial） */
+.studio-shell {
+  --studio-ink: #241f1b;
+  --studio-ink-soft: #5c5248;
+  --studio-ink-muted: #8a7d70;
+  --studio-accent: #c85a32;
+  --studio-accent-hover: #ad4925;
+  --studio-accent-soft: rgba(200, 90, 50, 0.11);
+  --studio-amber: #e2a43b;
+  --studio-sage: #58755b;
+  --studio-sage-soft: rgba(88, 117, 91, 0.13);
+  --studio-paper: rgba(255, 253, 248, 0.84);
+  --studio-paper-strong: rgba(255, 253, 248, 0.96);
+  --studio-paper-inset: rgba(245, 239, 228, 0.65);
+  --studio-border: rgba(76, 59, 43, 0.13);
+  --studio-border-strong: rgba(76, 59, 43, 0.24);
+  --studio-shadow: 0 12px 34px -16px rgba(68, 48, 28, 0.16),
+    0 2px 6px rgba(68, 48, 28, 0.05);
+  --studio-shadow-hover: 0 20px 44px -16px rgba(68, 48, 28, 0.22),
+    0 4px 12px rgba(68, 48, 28, 0.07);
+}
+
+.dark .studio-shell {
+  --studio-ink: #f4f5f7;
+  --studio-ink-soft: #b8bec9;
+  --studio-ink-muted: #7f8796;
+  --studio-accent: #f2825a;
+  --studio-accent-hover: #ff946e;
+  --studio-accent-soft: rgba(242, 130, 90, 0.16);
+  --studio-amber: #f5c563;
+  --studio-sage: #7dd3a8;
+  --studio-sage-soft: rgba(125, 211, 168, 0.15);
+  --studio-paper: rgba(23, 26, 33, 0.84);
+  --studio-paper-strong: rgba(31, 35, 44, 0.94);
+  --studio-paper-inset: rgba(16, 19, 25, 0.72);
+  --studio-border: rgba(255, 255, 255, 0.09);
+  --studio-border-strong: rgba(255, 255, 255, 0.18);
+  --studio-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px -18px rgba(0, 0, 0, 0.72),
+    0 2px 10px rgba(0, 0, 0, 0.35);
+  --studio-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 54px -18px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(242, 130, 90, 0.18);
+}
+
+/* 暖纸背景层 + 点阵网格 + 顶部柔和暖光 */
+.studio-bg-light {
+  background: linear-gradient(145deg, #fbf8f1 0%, #f5efe4 52%, #ece2d0 100%);
+  opacity: 1;
+}
+.dark .studio-bg-light {
+  opacity: 0;
+}
+
+.studio-bg-dark {
+  background: linear-gradient(155deg, #0b0c10 0%, #101218 52%, #151821 100%);
+  opacity: 0;
+}
+.dark .studio-bg-dark {
+  opacity: 1;
+}
+
+.studio-bg-dots {
+  background-image: radial-gradient(rgba(76, 59, 43, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.dark .studio-bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+}
+
+.studio-bg-glow-top {
+  background: radial-gradient(75% 55% at 50% -12%, rgba(232, 164, 84, 0.2), transparent 72%);
+}
+.dark .studio-bg-glow-top {
+  background: radial-gradient(
+    70% 52% at 50% -14%,
+    rgba(242, 130, 90, 0.15),
+    rgba(99, 115, 155, 0.07) 48%,
+    transparent 74%
+  );
+}
+
+/* 手写艺术字与等宽数据字 */
+.font-hand {
+  font-family: "zt", "Kaiti SC", "STKaiti", cursive;
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 暖陶土活版手写叠影字 */
+.hero-wordmark {
+  background: linear-gradient(125deg, #b64720 0%, #d46537 52%, #e39b42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(1.5px 2.5px 0px rgba(226, 164, 59, 0.24));
+}
+
+.dark .hero-wordmark {
+  background: linear-gradient(125deg, #ff9d78 0%, #f2825a 50%, #f7cb6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 16px rgba(242, 130, 90, 0.25));
+}
+
+.hero-tagline-art {
+  background: linear-gradient(180deg, #1f1a16 0%, #3d3229 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(1px 1.5px 0px rgba(200, 90, 50, 0.11));
+}
+
+.dark .hero-tagline-art {
+  background: linear-gradient(180deg, #ffffff 0%, #dfd6ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-tagline-highlight {
+  background: linear-gradient(125deg, #a83f1c 0%, #cc5b32 58%, #d98236 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .hero-tagline-highlight {
+  background: linear-gradient(125deg, #ffab88 0%, #f58c64 55%, #f7ce73 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 暖纸卡片 */
+.paper-card {
+  background: var(--studio-paper);
+  border: 1px solid var(--studio-border);
+  box-shadow: var(--studio-shadow);
+  backdrop-filter: blur(14px);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.paper-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--studio-border-strong);
+  box-shadow: var(--studio-shadow-hover);
+}
+
+/* 和纸胶带 */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 189, 118, 0.56) 0%,
+    rgba(241, 208, 146, 0.72) 50%,
+    rgba(232, 189, 118, 0.52) 100%
+  );
+  box-shadow: 0 2px 6px rgba(90, 62, 32, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+.dark .washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 197, 99, 0.24) 0%,
+    rgba(242, 130, 90, 0.34) 50%,
+    rgba(245, 197, 99, 0.22) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 实体纸感按压主按钮 */
+.btn-tactile-primary {
+  background: var(--studio-accent);
+  color: #fffdf9;
+  box-shadow: 0 3px 0 #953b1c, 0 10px 22px -12px rgba(176, 72, 34, 0.65);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.btn-tactile-primary:hover:not(:disabled) {
+  background: var(--studio-accent-hover);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4.5px 0 #953b1c, 0 14px 26px -12px rgba(176, 72, 34, 0.72);
+}
+
+.btn-tactile-primary:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1.5px 0 #953b1c;
+}
+
+.btn-tactile-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-tactile-paper {
+  background: var(--studio-paper-strong);
+  border: 1px solid var(--studio-border-strong);
+  color: var(--studio-ink);
+  box-shadow: 0 3px 0 rgba(76, 59, 43, 0.12);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.dark .btn-tactile-paper {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn-tactile-paper:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent);
+  box-shadow: 0 4.5px 0 rgba(200, 90, 50, 0.18);
+}
+
+.btn-tactile-paper:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1.5px 0 rgba(76, 59, 43, 0.12);
+}
+
+/* 透明 PNG 暖灰棋盘格底纹 */
+.bg-checkerboard {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(45deg, #ebe3d5 25%, transparent 25%),
+    linear-gradient(-45deg, #ebe3d5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ebe3d5 75%),
+    linear-gradient(-45deg, transparent 75%, #ebe3d5 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.dark .bg-checkerboard {
+  background-color: #13161d;
+  background-image:
+    linear-gradient(45deg, #1f2430 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2430 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2430 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2430 75%);
+}
+
+/* 暖色悬浮滚动条 */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: rgba(122, 102, 82, 0.34);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(200, 90, 50, 0.78);
+}
+
+html.dark::-webkit-scrollbar-thumb {
+  background-color: rgba(184, 190, 201, 0.24);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html.dark::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(242, 130, 90, 0.78);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.4s infinite linear;
+}
